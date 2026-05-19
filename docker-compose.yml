@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  persona-bot:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - persona-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  persona-data:
